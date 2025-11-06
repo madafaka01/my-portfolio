@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skhumbuzo Mathabela | Full-Stack Developer</title>
+
+<style>
+/* ===== Base Styles ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Poppins', sans-serif; line-height:1.6; color:#f0f0f0; background:#121212; scroll-behavior: smooth; transition: background 0.3s, color 0.3s; }
+
+/* ===== Navbar ===== */
+.navbar { display:flex; justify-content:space-between; align-items:center; background:#1b1b1b; color:white; padding:15px 40px; position:sticky; top:0; z-index:1000; }
+.navbar .logo { font-size:24px; font-weight:700; }
+.navbar span { color:#00ff88; }
+.nav-links { display:flex; list-style:none; gap:25px; }
+.nav-links a { color:white; text-decoration:none; font-weight:500; transition:color 0.3s; }
+.nav-links a:hover, .nav-links a.active { color:#00ff88; }
+.menu-toggle { display:none; font-size:28px; cursor:pointer; }
+
+/* ===== Hero Section ===== */
+.hero { height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; color:white; background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url('https://via.placeholder.com/1500x800') center/cover no-repeat; }
+.hero img { width:180px; height:180px; border-radius:50%; border:3px solid #00ff88; margin-bottom:20px; opacity:0; transform:translateY(20px); transition:0.8s; }
+.hero h1 span { color:#00ff88; animation:highlight 2s infinite alternate; }
+.hero h2 { color:#00ffaa; margin-top:10px; height:30px; }
+.btn { background:#00ff88; padding:12px 25px; color:black; border:none; border-radius:5px; font-weight:bold; cursor:pointer; transition: transform 0.3s, background 0.3s; }
+.btn:hover { transform:scale(1.1); background:#00cc66; }
+/* ===== About Section ===== */
+section { 
+  padding:80px 20px;
+  position:relative;
+}
+
+.about-container { 
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:30px; 
+  align-items:center; 
+  justify-content:center; 
+}
+
+.about { 
+  background:linear-gradient(to bottom, #121212, #1a1a1a);
+  color:#f0f0f0;
+}
+
+.about img { 
+  border-radius:50%; 
+  width:250px; 
+  height:250px; 
+  object-fit:cover; 
+  border:4px solid #00ff88; 
+  opacity:0; 
+  transform:translateY(20px); 
+  transition:0.8s; 
+}
+
+.about-text { 
+  flex:1; 
+  min-width:300px; 
+  opacity:0; 
+  transform:translateY(20px); 
+  transition:0.8s; 
+}
+
+/* ===== Projects Section ===== */
+.projects { 
+  background:linear-gradient(to bottom, #1a1a1a, #181818);
+  color:#f0f0f0; 
+  padding-top:80px; 
+  padding-bottom:80px;
+}
+
+.project-grid { 
+  display:flex; 
+  flex-wrap:wrap; 
+  gap:25px; 
+  justify-content:center; 
+  margin-top:30px; 
+}
+
+.card { 
+  background:#222; 
+  border-radius:15px; 
+  padding:15px; 
+  width:300px; 
+  text-align:center; 
+  box-shadow:0 0 10px #00ff88, 0 0 20px #00ff88 inset; 
+  transition: transform 0.3s, box-shadow 0.3s, border 0.5s; 
+  opacity:0; 
+  transform:translateY(20px); 
+  border:2px solid #00ff88; 
+  animation: glow 2s infinite alternate; 
+}
+
+.card img { 
+  width:100%; 
+  border-radius:12px; 
+  margin-bottom:10px; 
+  transition: transform 0.3s; 
+}
+
+.card h3 { color:#00ff88; margin-bottom:5px; }
+.card p { font-size:14px; color:#ddd; }
+
+.card:hover { 
+  transform:translateY(-10px) scale(1.05); 
+  box-shadow:0 0 20px #00ff88, 0 0 30px #00ffaa inset; 
+}
+
+/* ===== Contact Section ===== */
+.contact { 
+  background:linear-gradient(to bottom, #181818, #121212);
+  color:#f0f0f0;
+  text-align:center;
+  padding:100px 20px;
+  position:relative;
+}
+
+.contact h1 { color:#00ff88; }
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.social-btn {
+  display: inline-block;
+  text-align: center;
+  background: white;
+  color: #00ff88;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.social-btn:hover {
+  background: #00ff88;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffaa, 0 0 30px #00ff88 inset;
+}
+
+@media(max-width:600px){
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Footer ===== */
+footer { 
+  background:#121212;
+  color:white;
+  text-align:center;
+  padding:25px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+
+
+/* ===== Responsive Navbar (Right-Side Slide Menu) ===== */
+@media(max-width:768px){
+  .menu-toggle {
+    display: block;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 250px;
+    background: #1b1b1b;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    transition: right 0.4s ease;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.6);
+    z-index: 999;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-links a {
+    font-size: 18px;
+    color: white;
+  }
+
+  .nav-links a:hover {
+    color: #00ff88;
+  }
+}
+
+
+/* ===== Animations ===== */
+@keyframes highlight { from {color:#00ff88;} to {color:#00ffaa;} }
+
+/* ===== Social Buttons (White Buttons, Green Text) ===== */
+.social-btn {
+  display: inline-block;
+  background: white;
+  color: #00ff88;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.social-btn:hover {
+  background: #00ff88;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffaa, 0 0 30px #00ff88 inset;
+}
+/* ===== Social Buttons Grid (2x2 Layout) ===== */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.social-btn {
+  display: inline-block;
+  text-align: center;
+  background: white;
+  color: #00ff88;
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 10px #00ff88;
+}
+
+.social-btn:hover {
+  background: #00ff88;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffaa, 0 0 30px #00ff88 inset;
+}
+
+/* ===== Responsive Layout (Stack on Small Screens) ===== */
+@media(max-width:600px){
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+section::after {
+  content:'';
+  display:block;
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:60px;
+  background:linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+}
+/* ===== Animated Arrow Under "View My Work" ===== */
+.arrow-down {
+  margin-top: 20px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 18px solid #00ff88;
+  animation: bounce 1.5s infinite;
+  filter: drop-shadow(0 0 6px #00ff88);
+  cursor: pointer;
+}
+
+.arrow-down:hover {
+  border-top-color: #00ffaa;
+  transform: scale(1.1);
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(8px); }
+  60% { transform: translateY(4px); }
+}
+/* ===== Button + Arrow Container ===== */
+.btn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Animated Arrow Under "View My Work" ===== */
+.arrow-down {
+  margin-top: 10px;
+  width: 0;
+  height: 0;
+  border-left: 12px solid transparent;
+  border-right: 12px solid transparent;
+  border-top: 18px solid #00ff88;
+  animation: bounce 1.5s infinite;
+  filter: drop-shadow(0 0 6px #00ff88);
+  transition: all 0.3s ease;
+}
+
+.arrow-down:hover {
+  border-top-color: #00ffaa;
+  transform: scale(1.2);
+}
+
+/* Bounce Animation */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(8px); }
+  60% { transform: translateY(4px); }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <h2 class="logo">Skhumbuzo<span>.</span></h2>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle">&#9776;</div>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section id="hero" class="hero">
+  <div class="hero-content">
+    <img src="images/skhu3.png" alt="Portfolio Picture">
+    <h1>Hi, I'm <span>Skhumbuzo Mathabela</span></h1>
+    <h2>I am a <span id="typing"></span></h2>
+    <p> </p>
+    <p>A passionate Full-Stack Developer skilled in building web and software solutions.</p>
+    <br>
+   <div class="btn-container">
+  <a href="#projects" class="btn">View My Work</a>
+  <a href="#projects">
+    <div class="arrow-down"></div>
+  </a>
+</div>
+
+
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="about">
+  <div class="about-container">
+    <img src="images\skhu2.png" alt="Skhumbuzo Mathabela">
+    <div class="about-text">
+      <h1>About Me</h1>
+      <p>I'm <strong>Skhumbuzo Mathabela</strong>, a dedicated <strong>Full-Stack Developer</strong> 
+      with knowledge in <strong>HTML, CSS, JavaScript, Java, and MySQL</strong>.</p>
+      <p>I studied <strong>ICT Application Development</strong> at the <strong>University of Mpumalanga</strong> 
+      for 3 years. My studies included:</p>
+      <ul>
+        <li>Networking</li>
+        <li>Database Design & Management</li>
+        <li>Programming</li>
+        <li>Project Management</li>
+        <li>Multimedia</li>
+      </ul>
+      <p>I love turning complex problems into clean, efficient, and elegant digital solutions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="projects">
+  <h1 style="text-align:center; margin-bottom:30px; color:#00ff88;">My Projects</h1>
+  <div class="project-grid">
+    <div class="card">
+      <img src="images\hotel.png" alt="Hotel Reservation System">
+      <h3>Hotel Reservation System</h3>
+      <p>A Java Swing & MySQL system including login, booking, and billing modules. Users can book rooms, track payments, and manage reservations efficiently.</p>
+    </div>
+    <div class="card">
+      <img src="images\business.png" alt="Business Website Builder">
+      <h3>Business Website Builder</h3>
+      <p>Responsive websites built for local and international clients using HTML, CSS, JS, and PHP. Includes contact forms, portfolios, and interactive UI features.</p>
+    </div>
+    <div class="card">
+      <img src="images\to-do.png" alt="Java To-DO application (UI)">
+      <h3>Java To-DO application (UI)</h3>
+  <p>A user-friendly interface for managing tasks, built with Java Swing. Users can add, edit, and delete tasks, set deadlines, and mark tasks as complete.</p>
+    </div>
+  </div>
+</section>
+<<!-- Contact Section -->
+<section id="contact" class="contact">
+  <h1 style="text-align:center; color:#00ff88;">Contact Me</h1>
+  <p style="text-align:center; margin-bottom:20px;">I'd love to connect! Reach out through any of my social platforms below.</p>
+
+  <div class="social-grid">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/27674160937?text=Hi%20Skhumbuzo!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." 
+       target="_blank" class="social-btn">
+       💬 WhatsApp
+    </a>
+
+    <!-- Email -->
+    <a href="mailto:xolaniskhu29@gmail.com?subject=Portfolio%20Inquiry&body=Hi%20Skhumbuzo,%0A%0AI%20would%20like%20to%20discuss%20..." 
+       class="social-btn">
+       📧 Email
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/xolani bhaloi/" 
+       target="_blank" class="social-btn">
+       📸 Instagram
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/skhumbuzo-mathabela" 
+       target="_blank" class="social-btn">
+       🔗 LinkedIn
+    </a>
+  </div>
+</section>
+
+
+
+<footer>
+  <p>&copy; 2025 Skhumbuzo Mathabela | All Rights Reserved</p>
+</footer>
+
+<script>
+// Typing Animation
+const typingElement = document.getElementById('typing');
+const textToType = 'Full-Stack Developer';
+let index = 0;
+function typeWriter() {
+  if(index < textToType.length){
+    typingElement.innerHTML += textToType.charAt(index);
+    index++;
+    setTimeout(typeWriter, 150);
+  } else {
+    setTimeout(() => { typingElement.innerHTML = ''; index = 0; typeWriter(); }, 2000);
+  }
+}
+typeWriter();
+
+// Mobile menu toggle
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+
+// Scroll animations
+const faders = document.querySelectorAll('.card, .about-text, .about img, .hero img');
+const appearOnScroll = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = "translateY(0)";
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+faders.forEach(fader => appearOnScroll.observe(fader));
+
+</script>
+
+
+
+</body>
+</html>
